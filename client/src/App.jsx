@@ -6,9 +6,15 @@ import AdminDashboard from './pages/AdminDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import StudentDashboard from './pages/StudentDashboard';
 
+const VALID_ROLES = ['admin', 'teacher', 'student'];
+
 function HomeRedirect() {
   const { user, profile } = useAuth();
-  if (!user || !profile) return <Navigate to="/login" replace />;
+
+  if (!user || !VALID_ROLES.includes(profile?.role)) {
+    return <Navigate to="/login" replace />;
+  }
+
   return <Navigate to={`/${profile.role}`} replace />;
 }
 
